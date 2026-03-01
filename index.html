@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Array Polyfills Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>🔥 Array Methods Polyfills – Visual Explorer</h1>
+
+    <div class="method-selector">
+      <button class="method-btn" data-method="forEach">forEach</button>
+      <button class="method-btn" data-method="map">map</button>
+      <button class="method-btn" data-method="filter">filter</button>
+      <button class="method-btn" data-method="reduce">reduce</button>
+    </div>
+
+    <div class="split-layout" id="polyfill-area" style="display:none;">
+
+      <!-- LEFT: Code + Controls -->
+      <div class="left-panel">
+        <h2 id="title"></h2>
+        <pre id="code"></pre>
+
+        <div class="controls">
+          <label>Input array (comma separated):</label>
+          <input type="text" id="arrInput" placeholder="e.g. 3, 7, 2, 9, 4" value="3, 7, 2, 9, 4">
+
+          <label>Callback body (item, index, array):</label>
+          <textarea id="callback" rows="4">return item * 3;</textarea>
+
+          <div id="reduce-only" style="display:none;">
+            <label>Initial value (optional for reduce):</label>
+            <input type="text" id="initial" placeholder="0" value="0">
+          </div>
+
+          <button id="run">Run → See Steps</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Results + Steps -->
+      <div class="right-panel" id="resultArea" style="display:none;">
+        <div class="result-box">
+          <h3>Results</h3>
+          <p><strong>Input:</strong> <span id="inputArr"></span></p>
+          <div class="output-row">
+            <h4>Native Output</h4>
+            <pre id="realOut"></pre>
+          </div>
+
+          <div class="output-row">
+            <h4>Polyfill Output</h4>
+            <pre id="polyOut"></pre>
+          </div>
+        </div>
+
+        <div class="steps-box">
+          <h3>Step-by-step execution</h3>
+          <div class="steps" id="steps"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
